@@ -12,6 +12,7 @@ Het image staat op `ghcr.io/cedanl/dev-dots:latest` en is gebouwd voor `amd64` e
 
 ### Controleer je versie
 
+- In de container geeft `cat /etc/dev-dots-version` de release van het image: `X.Y.Z` bij een release-tag, anders `sha-<kort>` (de sha van de commit). Een lokaal gebouwd image geeft `dev`.
 - De pin staat in `.devcontainer/devcontainer.json` (`"image": "ghcr.io/cedanl/dev-dots:…"`) en bovenaan de tabel onder [Toolversies](#toolversies).
 - De post-create stap schrijft de versies van alle geïnstalleerde tools naar `tool-versions.txt` (staat in `.gitignore`).
 - Een losse tool controleer je met zijn eigen vlag, bijvoorbeeld `nvim --version`.

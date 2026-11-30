@@ -391,5 +391,13 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | UV_VERSION=${UV_VERSION} sh
 RUN git clone --depth=1 https://github.com/LazyVim/starter /home/${USERNAME}/.config/nvim && \
     rm -rf /home/${USERNAME}/.config/nvim/.git
 
+# Record the image release (X.Y.Z for a tag, sha-<short> otherwise) so `cat /etc/dev-dots-version`
+# works inside the container. build.yml passes it as a build-arg; a local build gets "dev".
+# Deliberately the last layer: the value changes every build and must not invalidate the layers above.
+ARG IMAGE_VERSION="dev"
+USER root
+RUN echo "${IMAGE_VERSION}" > /etc/dev-dots-version && chmod 644 /etc/dev-dots-version
+USER ${USERNAME}
+
 # Default command
 CMD ["bash"]
